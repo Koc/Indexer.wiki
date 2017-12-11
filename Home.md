@@ -2,7 +2,7 @@
 
 ## Главные роли:
 - [`Provider`](https://github.com/Koc/Indexer/blob/master/Provider.php) - Провайдер данных. Отдает айдишники пачками или же отдает данные по айдишникам. Может сказать, сколько у нас всего данных, если реализовывает [`CountableProvider`](https://github.com/Koc/Indexer/blob/master/CountableProvider.php).
-- [`Entry`](https://github.com/Koc/Indexer/blob/master/Entry.php) - Подготовленная запись, которую нужно сохранить в индексе, содержит уникальный айди и данные, по которым потом будем производить поиск.
+- [`Entry`](https://github.com/Koc/Indexer/blob/master/Entry.php) - Подготовленная запись, которую нужно сохранить в индексе, содержит уникальный айди и поля с данными, по которым потом будем производить поиск.
 - [`Persister`](https://github.com/Koc/Indexer/blob/master/Persister.php) - Производит операции над индексом (CRUD), сохраняет набор из `Entry` в индексе.
 - [`Indexer`](https://github.com/Koc/Indexer/blob/master/Indexer.php) - Фасад по управлению всем этим.
 
