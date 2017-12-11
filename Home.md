@@ -19,3 +19,17 @@
 - [`TracerableProvider`](https://github.com/Koc/Indexer/blob/master/Provider/TracerableProvider.php) - Оборачивает внутренний провайдер и считает, сколько тот работает.
 
 ### `Persister`:
+- [`ElasticaPersister`](https://github.com/Koc/Indexer/blob/master/Elastica/ElasticaPersister.php) - Персистер в еластиксерч через еластику.
+- [`SerializerAwarePersister`](https://github.com/Koc/Indexer/blob/master/Persister/SerializerAwarePersister.php) - Персистер, который сериализует данные перед тем, как направить их настоящему персистеру. Мне это нужно для того, что б немного поменять данные, которые попадают в Еластик и Сфинкс - для каждого из них свой маленький сериализатор.
+- [`ChainPersister`](https://github.com/Koc/Indexer/blob/master/Persister/ChainPersister.php) - Позволяет писать сразу в несколько систем хранения.
+
+### `Indexer`:
+- [`BatchedIndexer`](https://github.com/Koc/Indexer/blob/master/Indexer/BatchedIndexer.php) - Стандартный и самый общий индексер. Дробит по пачкам данные, полученные извне и от провайдера. Тут еще прикол в том, что мы от провайдера получаем сразу 50 тыс айдишников через легкий запрос, расслаиваем их по тысяче и дальше через более сложный запрос с `WHERE IN in IN (:ids)` догрузим недостающие данные
+- [`QueuedIndexer`](https://github.com/Koc/Indexer/blob/master/Async/QueuedIndexer.php) - Индексер, который нифига не работает а только отправляет сообщения в очередь, что мол неплохо было бы выполнить определенные действия.
+
+### `IndexationObserver`:
+- [`NullIndexationObserver`](https://github.com/Koc/Indexer/blob/master/IndexationObserver/NullIndexationObserver.php) - просто заглушка, которая ничего не делает.
+- [`ConsoleIndexationObserver`](https://github.com/Koc/Indexer/blob/master/IndexationObserver/ConsoleIndexationObserver.php) - Выводит данные в консоль о том, что сейчас происходит. Можно прикрутить прогрессбар.
+
+## Консольная команда для индексации:
+- [`PopulateIndexCommand`](https://github.com/Koc/Indexer/blob/master/Command/PopulateIndexCommand.php) - Ничего особенного. Если у нас используется отложенный индексер - операции `clear` и `reindex` мы выполним от настоящего индексера. Он будет накапливать айдишники пачками и их уже отправлять в очередь.
